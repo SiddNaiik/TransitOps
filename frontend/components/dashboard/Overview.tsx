@@ -26,12 +26,7 @@ const vehicleStatus = [
 
 export function Overview() {
   return (
-    <div className="space-y-8 p-8 font-sans">
-      <div>
-        <h1 className="font-display text-2xl font-semibold text-foreground">Dashboard</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Live overview of fleet, trips, and drivers.</p>
-      </div>
-
+    <div className="p-8 space-y-8 font-sans text-[#0f172a]">
       {/* Filters */}
       <div className="flex flex-col gap-1 text-sm">
         <label className="font-mono text-xs uppercase tracking-wider text-subtle">Filters</label>
@@ -49,11 +44,11 @@ export function Overview() {
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-7">
-        {kpiCards.map((card) => (
-          <div key={card.label} className={`flex flex-col justify-center border border-border border-l-4 ${card.color} bg-panel p-4`}>
-            <p className="mb-1 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{card.label}</p>
-            <p className="text-3xl font-semibold text-foreground">{card.value}</p>
+      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
+        {kpiCards.map((card, idx) => (
+          <div key={idx} className={`bg-white border border-[#e2e8f0] border-l-4 ${card.color} p-4 flex flex-col justify-center shadow-sm`}>
+            <p className="text-[10px] text-[#8b949e] uppercase tracking-widest mb-1">{card.label}</p>
+            <p className="text-3xl text-[#0f172a] font-semibold">{card.value}</p>
           </div>
         ))}
       </div>
@@ -74,14 +69,14 @@ export function Overview() {
                   <th className="px-4 py-3 font-medium">ETA</th>
                 </tr>
               </thead>
-              <tbody className="text-sm text-foreground">
-                {recentTrips.map((trip) => (
-                  <tr key={trip.trip} className="border-b border-border last:border-none">
-                    <td className="px-4 py-4">{trip.trip}</td>
-                    <td className="px-4 py-4">{trip.vehicle}</td>
-                    <td className="px-4 py-4">{trip.driver}</td>
-                    <td className="px-4 py-4">
-                      <span className={`inline-block rounded-md px-3 py-1 text-xs font-medium ${trip.badgeClass}`}>
+              <tbody className="text-sm text-[#0f172a]">
+                {recentTrips.map((trip, idx) => (
+                  <tr key={idx} className="border-b border-[#1a1d24]">
+                    <td className="py-4">{trip.trip}</td>
+                    <td className="py-4">{trip.vehicle}</td>
+                    <td className="py-4">{trip.driver}</td>
+                    <td className="py-4">
+                      <span className={`inline-block px-3 py-1 rounded-md text-xs font-medium ${trip.badgeClass}`}>
                         {trip.status}
                       </span>
                     </td>

@@ -3,7 +3,7 @@ import Hero from "@/components/landing/Hero";
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-background">
+    <main className="bg-white dark:bg-slate-950">
       <Navbar />
       <Hero />
     </main>

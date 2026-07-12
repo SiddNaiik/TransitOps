@@ -1,6 +1,18 @@
 import Link from "next/link";
+import { Menu, Truck, X, Moon } from "lucide-react";
+import { useState } from "react";
 
-import ThemeToggle from "@/components/ui/theme-toggle";
+
+export default function Navbar() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState(false);
+  const navLinks = [
+    { name: "Features", href: "/#features" },
+    { name: "Dashboard", href: "/dashboard" },
+    { name: "Analytics", href: "/#analytics" },
+    { name: "About", href: "/#about" },
+    { name: "Contact", href: "/#contact" },
+  ];
 
 export default function Navbar() {
   return (
@@ -21,14 +33,39 @@ export default function Navbar() {
           <span className="font-mono text-sm uppercase tracking-[0.22em] text-foreground">TransitOps</span>
         </Link>
 
-        <div className="flex items-center gap-3">
-          <a
-            href="mailto:support@transitops.io"
-            className="hidden text-sm font-medium text-muted-foreground transition-colors hover:text-foreground sm:block"
-          >
-            Contact support
-          </a>
-          <ThemeToggle />
+        {/* Desktop Navigation */}
+        <nav className="hidden items-center gap-10 lg:flex">
+          {navLinks.map((item) => (
+            <Link
+              key={item.name}
+              href={item.href}
+              className="text-sm font-medium text-slate-600 transition-colors duration-200 hover:text-blue-600"
+            >
+              {item.name}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Desktop Buttons */}
+        <div className="hidden items-center gap-4 lg:flex">
+         
+          <div className="flex items-center gap-3">
+
+            <button
+              className="rounded-lg border border-slate-200 p-2 transition hover:bg-slate-100"
+              aria-label="Toggle theme"
+            >
+              <Moon className="h-5 w-5 text-slate-600" />
+            </button>
+
+            <Link
+              href="/login"
+              className="rounded-lg bg-blue-600 px-5 py-2 font-medium text-white transition hover:bg-blue-700"
+            >
+              Login
+            </Link>
+
+          </div>
         </div>
       </div>
     </header>

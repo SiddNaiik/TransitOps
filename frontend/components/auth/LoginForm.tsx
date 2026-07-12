@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertCircle } from "lucide-react";
 import {
@@ -26,12 +26,15 @@ import {
 export default function LoginForm() {
   const loginMutation = useLogin();
 
+export function LoginForm() {
+  type LoginFormInput = z.input<typeof loginSchema>;
+
   const {
     register,
     handleSubmit,
     control,
     formState: { errors },
-  } = useForm<LoginFormValues>({
+  } = useForm<LoginFormInput>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
       email: "",
@@ -43,10 +46,9 @@ export default function LoginForm() {
 
   const onSubmit: SubmitHandler<LoginFormValues> = (data) => {
     loginMutation.mutate({
-      email: data.email,
-      password: data.password,
-      remember_me: data.rememberMe,
-      role: data.role,
+      email: values.email,
+      password: values.password,
+      remember_me: values.rememberMe ?? false,
     });
   };
 

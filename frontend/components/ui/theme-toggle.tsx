@@ -9,26 +9,22 @@ export default function ThemeToggle() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Standard next-themes mount guard: the resolved theme is only known
-    // client-side, so this avoids a server/client render mismatch.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
   }, []);
 
-  if (!mounted) {
-    return <span className="h-9 w-9 rounded-lg border border-border" aria-hidden="true" />;
-  }
-
-  const isDark = theme === "dark";
+  if (!mounted) return null;
 
   return (
     <button
-      onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-panel-2 transition-colors hover:bg-border/40"
-      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      title={isDark ? "Switch to light theme" : "Switch to dark theme"}
+      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      className="rounded-lg border border-slate-200 p-2 transition hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+      aria-label="Toggle Theme"
     >
-      {isDark ? <Sun className="h-4 w-4 text-warning" /> : <Moon className="h-4 w-4 text-muted-foreground" />}
+      {theme === "dark" ? (
+        <Sun className="h-5 w-5 text-yellow-400" />
+      ) : (
+        <Moon className="h-5 w-5 text-slate-700" />
+      )}
     </button>
   );
 }

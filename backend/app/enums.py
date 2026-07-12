@@ -23,3 +23,7 @@ class TripStatus(str, Enum):
     Dispatched = "Dispatched"
     Completed = "Completed"
     Cancelled = "Cancelled"
+
+class MaintenanceStatus(str, Enum):
+    OPEN = "OPEN"
+    COMPLETED = "COMPLETED"

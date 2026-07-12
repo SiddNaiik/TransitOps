@@ -4,5 +4,6 @@ from app.models.user import User
 from app.models.vehicle import Vehicle
 from app.models.driver import Driver
 from app.models.trip import Trip
+from app.models.maintenance import MaintenanceLog
 
-__all__ = ["Base", "Role", "User", "Vehicle", "Driver", "Trip"]
+__all__ = ["Base", "Role", "User", "Vehicle", "Driver", "Trip", "MaintenanceLog"]

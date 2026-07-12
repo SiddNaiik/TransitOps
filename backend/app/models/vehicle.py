@@ -38,3 +38,5 @@ class Vehicle(Base):
     )
 
     maintenance_logs = relationship("MaintenanceLog", back_populates="vehicle", cascade="all, delete-orphan")
+    fuel_logs = relationship("FuelLog", back_populates="vehicle", cascade="all, delete-orphan")
+    expenses = relationship("Expense", back_populates="vehicle", cascade="all, delete-orphan")

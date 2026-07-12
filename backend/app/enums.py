@@ -27,3 +27,9 @@ class TripStatus(str, Enum):
 class MaintenanceStatus(str, Enum):
     OPEN = "OPEN"
     COMPLETED = "COMPLETED"
+
+class ExpenseCategory(str, Enum):
+    Fuel = "Fuel"
+    Maintenance = "Maintenance"
+    Toll = "Toll"
+    Other = "Other"

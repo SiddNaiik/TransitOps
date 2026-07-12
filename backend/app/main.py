@@ -7,6 +7,7 @@ from app.api.routes.trips import router as trip_router
 from app.api.routes.maintenance import router as maint_router
 from app.api.routes.fuel_logs import router as fuel_router
 from app.api.routes.expenses import router as expense_router
+from app.api.routes.dashboard import router as dashboard_router
 
 app = FastAPI(title="TransitOps API")
 
@@ -17,6 +18,7 @@ app.include_router(trip_router)
 app.include_router(maint_router)
 app.include_router(fuel_router)
 app.include_router(expense_router)
+app.include_router(dashboard_router)
 
 @app.get("/")
 def root():

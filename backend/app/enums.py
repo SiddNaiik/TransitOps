@@ -11,3 +11,9 @@ class VehicleStatus(str, Enum):
     OnTrip = "On Trip"
     InShop = "In Shop"
     Retired = "Retired"
+
+class DriverStatus(str, Enum):
+    Available = "Available"
+    OnTrip = "On Trip"
+    OffDuty = "Off Duty"
+    Suspended = "Suspended"

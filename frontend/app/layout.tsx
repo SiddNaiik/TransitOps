@@ -3,9 +3,8 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import { QueryProvider } from "@/components/providers/query-provider";
-import { AuthProvider } from "@/lib/auth/auth-context";
-
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { AuthProvider } from "@/lib/auth/auth-context";
 
 import "./globals.css";
 
@@ -31,7 +30,7 @@ const display = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "TransitOps — Sign in",
+  title: "TransitOps — Fleet Operations Platform",
   description: "Fleet operations platform for dispatch, maintenance, and compliance.",
 };
 
@@ -41,12 +40,8 @@ export default function RootLayout({
   children: ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${sans.variable} ${mono.variable} ${display.variable}`}
-    >
-      <body>
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${sans.variable} ${mono.variable} ${display.variable} antialiased`}>
         <ThemeProvider>
           <QueryProvider>
             <AuthProvider>{children}</AuthProvider>

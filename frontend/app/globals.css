@@ -1,33 +1,124 @@
 @import "tailwindcss";
 
-/* =========================
-   Light Theme
-========================= */
+/* =========================================================
+   TransitOps — Ops Console Design Tokens
+   Same palette shape (background/panel/border/primary/accent)
+   in both themes, used everywhere: landing, auth, dashboard.
+========================================================= */
 
 :root {
-  --background: #ffffff;
+  /* Light theme */
+  --background: #f8fafc;
   --foreground: #0f172a;
 
+  --panel: #ffffff;
+  --panel-2: #f1f5f9;
+
   --card: #ffffff;
+  --card-foreground: #0f172a;
+
   --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #2563eb;
+
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --subtle: #94a3b8;
 
   --primary: #2563eb;
   --primary-hover: #1d4ed8;
+  --primary-foreground: #ffffff;
+
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+
+  --accent: #f97316;
+  --accent-foreground: #ffffff;
+
+  --success: #16a34a;
+  --warning: #d97706;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+
+  --radius: 0.625rem;
 }
 
-/* =========================
-   Dark Theme
-========================= */
-
 .dark {
-  --background: #020617; /* slate-950 */
-  --foreground: #f8fafc; /* slate-50 */
+  /* Dark theme (ops console) */
+  --background: #0a0a0c;
+  --foreground: #f4f5f7;
 
-  --card: #0f172a; /* slate-900 */
-  --border: #334155; /* slate-700 */
+  --panel: #111318;
+  --panel-2: #1a1d24;
 
-  --primary: #2563eb;
-  --primary-hover: #3b82f6;
+  --card: #111318;
+  --card-foreground: #f4f5f7;
+
+  --border: #262a33;
+  --input: #262a33;
+  --ring: #3b82f6;
+
+  --muted: #1a1d24;
+  --muted-foreground: #8b949e;
+  --subtle: #5b6470;
+
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --primary-foreground: #ffffff;
+
+  --secondary: #1a1d24;
+  --secondary-foreground: #f4f5f7;
+
+  --accent: #f97316;
+  --accent-foreground: #0a0a0c;
+
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle: var(--subtle);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --radius-sm: calc(var(--radius) - 0.25rem);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 0.25rem);
+  --radius-xl: calc(var(--radius) + 0.5rem);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-display: var(--font-display);
 }
 
 html {
@@ -37,10 +128,10 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Inter, sans-serif;
+  font-family: var(--font-sans), Inter, sans-serif;
   transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 * {
@@ -49,4 +140,30 @@ body {
 
 .text-balance {
   text-wrap: balance;
+}
+
+/* Subtle grid backdrop used behind hero / auth signature panels */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--border) 60%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border) 60%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 80% 60% at 30% 20%, black 40%, transparent 90%);
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.animate-pulse-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes truckMove {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(-120px); }
+  100% { transform: translateX(0); }
+}
+.animate-truck {
+  animation: truckMove 6s ease-in-out infinite;
 }

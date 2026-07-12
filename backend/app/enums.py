@@ -17,3 +17,9 @@ class DriverStatus(str, Enum):
     OnTrip = "On Trip"
     OffDuty = "Off Duty"
     Suspended = "Suspended"
+
+class TripStatus(str, Enum):
+    Draft = "Draft"
+    Dispatched = "Dispatched"
+    Completed = "Completed"
+    Cancelled = "Cancelled"

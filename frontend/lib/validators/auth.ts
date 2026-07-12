@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+export const loginRoleValues = ["Fleet Manager", "Driver", "Safety Officer", "Financial Analyst"] as const;
+
 export const loginSchema = z.object({
   email: z
     .string()
@@ -9,7 +11,7 @@ export const loginSchema = z.object({
     .string()
     .min(1, "Password is required")
     .min(8, "Password must be at least 8 characters"),
-  rememberMe: z.boolean().default(false),
+  rememberMe: z.boolean(),
 });
 
 export type LoginFormValues = z.infer<typeof loginSchema>;

@@ -34,8 +34,7 @@ function nameFromEmail(email: string): string {
     .join(" ") || "Fleet User";
 }
 
-function buildMockUser(email: string): AuthUser {
-  const role: RoleName = "Dispatcher";
+function buildMockUser(email: string, role: RoleName = "Dispatcher"): AuthUser {
   return {
     id: "local-user",
     organization_id: "local-org",
@@ -43,7 +42,7 @@ function buildMockUser(email: string): AuthUser {
     email,
     is_active: true,
     last_login: new Date().toISOString(),
-    role: { id: "role-dispatcher", name: role },
+    role: { id: `role-${role.toLowerCase().replace(/\s+/g, "-")}`, name: role },
   };
 }
 
@@ -78,7 +77,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = useCallback(async (payload: LoginRequest) => {
     // No backend in this build — any well-formed credentials sign in locally.
     await new Promise((resolve) => setTimeout(resolve, 500));
-    const mockUser = buildMockUser(payload.email);
+    const mockUser = buildMockUser(payload.email, payload.role);
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(mockUser));
     setUser(mockUser);
   }, []);

@@ -15,8 +15,10 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select } from "@/components/ui/select";
 import { useLogin } from "@/hooks/useLogin";
 import {
+  loginRoleValues,
   loginSchema,
   type LoginFormValues,
 } from "@/lib/validators/auth";
@@ -34,6 +36,7 @@ export default function LoginForm() {
     defaultValues: {
       email: "",
       password: "",
+      role: undefined,
       rememberMe: false,
     },
   });
@@ -43,6 +46,7 @@ export default function LoginForm() {
       email: data.email,
       password: data.password,
       remember_me: data.rememberMe,
+      role: data.role,
     });
   };
 
@@ -103,6 +107,27 @@ export default function LoginForm() {
         {errors.password && (
           <p className="text-sm text-destructive">
             {errors.password.message}
+          </p>
+        )}
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="role">Role</Label>
+
+        <Select id="role" defaultValue="" {...register("role")} aria-invalid={!!errors.role}>
+          <option value="" disabled>
+            Select your role
+          </option>
+          {loginRoleValues.map((role) => (
+            <option key={role} value={role}>
+              {role}
+            </option>
+          ))}
+        </Select>
+
+        {errors.role && (
+          <p className="text-sm text-destructive">
+            {errors.role.message}
           </p>
         )}
       </div>

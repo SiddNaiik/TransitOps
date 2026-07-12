@@ -2,6 +2,7 @@ export type RoleName =
   | "Admin"
   | "Fleet Manager"
   | "Dispatcher"
+  | "Driver"
   | "Safety Officer"
   | "Financial Analyst";
 
@@ -24,6 +25,7 @@ export interface LoginRequest {
   email: string;
   password: string;
   remember_me?: boolean;
+  role?: RoleName;
 }
 
 /* ---------------------------------------------------------------------
